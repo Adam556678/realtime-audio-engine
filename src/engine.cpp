@@ -72,6 +72,11 @@ void Engine::play(){
         &playbackState,
         decoder.getAudioData()
     );
+
+    producerThread.join();
+    consumerThread.join();
+
+    return ;
 }
 
 void Engine::pause(){}

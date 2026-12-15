@@ -119,7 +119,7 @@ QLabel#label_2{
         <item>
          <widget class="QLabel" name="label">
           <property name="text">
-           <string>Pick a song</string>
+           <string>Play a song</string>
           </property>
           <property name="alignment">
            <set>Qt::AlignmentFlag::AlignCenter</set>

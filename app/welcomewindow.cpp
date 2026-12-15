@@ -4,6 +4,7 @@
 #include "ui_welcomewindow.h"
 #include <QPixmap>
 #include <iostream>
+#include "../include/engine.h"
 
 WelcomeWindow::WelcomeWindow(QWidget *parent)
     : QWidget(parent)
@@ -39,5 +40,8 @@ void WelcomeWindow::on_selectSongButton_clicked()
 
 void WelcomeWindow::pickASong(){
     std::cout << "Pick a song clicked\n";
+
+    this->engine.pickSong();
+
 }
 

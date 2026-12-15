@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include "mainwindow.h"
+#include "../include/engine.h"
 
 namespace Ui {
 class WelcomeWindow;
@@ -22,6 +23,7 @@ private slots:
 private:
     Ui::WelcomeWindow *ui;
     MainWindow* mainWindow = nullptr;
+    Engine engine;
 
     void pickASong();
 };
