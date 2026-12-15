@@ -52,3 +52,10 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 RESOURCES += \
     resource.qrc
+
+# Windows COM and OLE libraries
+win32-g++ {
+    LIBS += -lole32
+    LIBS += -luuid
+    LIBS += -lshell32
+}

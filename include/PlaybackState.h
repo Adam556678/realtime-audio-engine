@@ -4,6 +4,7 @@
 #include<atomic>
 #include <windows.h>
 #include "extensions.h"
+#include <string>
 
 struct PlaybackState
 {

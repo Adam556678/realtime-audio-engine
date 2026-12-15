@@ -47,6 +47,8 @@ bool Engine::pickSong(){
 
     playbackState.audioExtension = ext;
     playbackState.songTitle = title;
+
+    return true;
 }
 
 void Engine::process(){
