@@ -99,4 +99,6 @@ void Engine::pause(){}
 
 void Engine::resume(){}
 
-void Engine::stop(){}
+void Engine::stop(){
+    // TODO: Implement termination request
+}

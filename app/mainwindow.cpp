@@ -11,7 +11,7 @@ MainWindow::MainWindow(Engine& engine, QWidget *parent)
     engine(engine)
 {
     ui->setupUi(this);
-
+    startPlayback();
 }
 
 void MainWindow::startPlayback(){
@@ -40,5 +40,11 @@ void MainWindow::startPlayback(){
 
 MainWindow::~MainWindow()
 {
+    if (playbackThread && playbackThread->isRunning()){
+        engine.stop();
+        playbackThread->quit(); // Request a thread termination
+        playbackThread->wait(); // Wait untill thread is terminated
+    }
+
     delete ui;
 }
