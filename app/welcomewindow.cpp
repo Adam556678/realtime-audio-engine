@@ -5,6 +5,7 @@
 #include <QPixmap>
 #include <iostream>
 #include "../include/engine.h"
+#include <QMessageBox>
 
 WelcomeWindow::WelcomeWindow(QWidget *parent)
     : QWidget(parent)
@@ -28,7 +29,7 @@ WelcomeWindow::~WelcomeWindow()
     delete ui;
 }
 
-void WelcomeWindow::on_selectSongButton_clicked()
+/*oid WelcomeWindow::on_selectSongButton_clicked()
 {
     // open the playback main window
     mainWindow = new MainWindow();
@@ -36,12 +37,20 @@ void WelcomeWindow::on_selectSongButton_clicked()
     mainWindow->show();
 
     this->hide(); // hide the welcome window
-}
+}*/
 
 void WelcomeWindow::pickASong(){
     std::cout << "Pick a song clicked\n";
 
-    this->engine.pickSong();
+    if (!this->engine.pickSong()){
+        QMessageBox::critical(this, "Error", "Failed to open the file.");
+        return ;
+    }
 
+    // Transferring Engine ownership to mainWindow
+    mainWindow = new MainWindow(engine);
+
+    mainWindow->show();
+    this->hide();
 }
 

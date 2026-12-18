@@ -18,7 +18,6 @@ public:
     ~WelcomeWindow();
 
 private slots:
-    void on_selectSongButton_clicked();
 
 private:
     Ui::WelcomeWindow *ui;

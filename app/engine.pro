@@ -13,6 +13,7 @@ INCLUDEPATH += $$PWD/../src
 SOURCES += \
     main.cpp \
     mainwindow.cpp \
+    playbackworker.cpp \
     welcomewindow.cpp \
     $$PWD/../src/engine.cpp \
     $$PWD/../src/producer.cpp \
@@ -25,6 +26,7 @@ SOURCES += \
 HEADERS += \
     ClickableWidget.h \
     mainwindow.h \
+    playbackworker.h \
     welcomewindow.h \
     $$PWD/../include/engine.h \
     $$PWD/../include/AudioData.h \

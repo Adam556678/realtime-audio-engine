@@ -2,6 +2,8 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "../include/engine.h"
+#include "/playbackworker.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -14,10 +16,17 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow(Engine& engine, QWidget *parent = nullptr);
     ~MainWindow() override;
+
+private slots:
+    void startPlayback();
 
 private:
     Ui::MainWindow *ui;
+    Engine& engine;
+
+    QThread* playbackThread = nullptr;
+    PlaybackWorker* playbackWorker = nullptr;
 };
 #endif // MAINWINDOW_H

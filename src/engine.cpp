@@ -61,6 +61,20 @@ void Engine::process(){
 }
 
 void Engine::play(){
+
+    playbackState.controlEvent = CreateEvent(
+        nullptr,
+        FALSE,
+        FALSE,
+        nullptr
+    );
+
+    if (playbackState.controlEvent == nullptr)
+    {
+        std::cerr << "Failed to create control event\n";
+        return ;
+    }
+
     std::thread producerThread(
         producer,
         &decoder,
