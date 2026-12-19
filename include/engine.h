@@ -25,6 +25,7 @@ public:
     void resume();
     void pause();
     void stop();
+    bool isPaused();
 };
 
 #endif

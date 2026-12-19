@@ -95,12 +95,24 @@ void Engine::play(){
     return ;
 }
 
-void Engine::pause(){}
+void Engine::pause(){
+    // request a temporary pause
+    playbackState.paused = true;
+    SetEvent(playbackState.controlEvent);
+}
 
-void Engine::resume(){}
+void Engine::resume(){
+    // request resume
+    playbackState.paused = false;
+    SetEvent(playbackState.controlEvent);
+}
 
 void Engine::stop(){
     // Stopping producer from producing more samples 
     playbackState.stopRequested = true;
-    SetEvent(playbackState.controlEvent); // Signale the control event to wake up the consumer thread
+    SetEvent(playbackState.controlEvent); // Signal the control event to wake up the consumer thread
+}
+
+bool Engine::isPaused(){
+    return playbackState.paused;
 }

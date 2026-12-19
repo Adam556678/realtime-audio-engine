@@ -48,3 +48,13 @@ MainWindow::~MainWindow()
 
     delete ui;
 }
+
+void MainWindow::on_pushButton_clicked()
+{
+    if (engine.isPaused()){
+        engine.resume();
+        return ;
+    }
+    engine.pause();
+}
+

@@ -3,7 +3,7 @@
 
 #include <QMainWindow>
 #include "../include/engine.h"
-#include "/playbackworker.h"
+#include "playbackworker.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,6 +21,8 @@ public:
 
 private slots:
     void startPlayback();
+
+    void on_pushButton_clicked();
 
 private:
     Ui::MainWindow *ui;
