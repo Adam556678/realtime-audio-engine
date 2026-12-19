@@ -38,10 +38,9 @@ void producer(
                 state->finished = true;
                 break;
             }
-            while (!buffer->push(
-                bucket, 
-                framesDecoded * constants::CHANNELS
-            )){
+            while (!state->stopRequested &&
+                    !buffer->push(bucket, framesDecoded * constants::CHANNELS)
+            ){
                 // buffer is full (wait)
 
                 // DEBUG

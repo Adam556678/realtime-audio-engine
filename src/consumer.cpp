@@ -170,175 +170,6 @@ HRESULT config_wasapi(WasapiContext &context, AudioData audioData){
     return hr;
 }
 
-
-// void consume(RingBuffer* buffer, PlaybackState* state, AudioData audioData){
-//     HRESULT hr;
-   
-//     ///// DEBUG
-//     std::cout << "Start consuming...\n";
-
-//     // Configure WASAPI
-//     WasapiContext context = WasapiContext();
-//     hr = config_wasapi(context, audioData);
-    
-//     if (FAILED(hr))
-//     {
-//         std::cerr << "WASAPI configuration failed\n";
-//         state->stopRequested = true;
-//         return ;
-//     }
-
-//     // Start playback
-//     IAudioClient* audioClient = context.audioClient; 
-
-//     // get access to the speaker/headphone buffer
-//     IAudioRenderClient* renderClient = context.renderClient;
-
-//     // --------------- Wait for initial Data ----------------// 
-    
-//     size_t initialSamples = context.bufferFrames * audioData.channels;
-    
-//     while (buffer->getAvailableSamples() < initialSamples &&
-//     !state->finished)
-//     {
-//         std::cout << "---> CONSUMER: " << "Not enough samples in buffer, waiting for samples..."<< std::endl;
-        
-//         std::this_thread::sleep_for(
-//             std::chrono::milliseconds(1)
-//         );
-//     }
-    
-//     // --------------- Prefill WASAPI buffer ----------------// 
-    
-//     BYTE* data = nullptr;
-//     hr = renderClient->GetBuffer(
-//         context.bufferFrames,
-//         &data
-//     );
-    
-//     if (FAILED(hr))
-//     {
-//         std::cerr << "Initial GetBuffer failed\n";
-//         state->stopRequested = true;
-//         return;
-//     }
-    
-//     ////// DEBUG
-//     std::cout << "--> CONSUMER : Before prefilling WASAPI buffer" << std::endl;
-    
-//     if (!buffer->pop(
-//         reinterpret_cast<float*>(data),
-//         initialSamples
-//     )){
-//         std::cerr << "--> CONSUMER : prefilling WASAPI buffer failed.\n";
-//         return ;
-//     }
-
-//     ////// DEBUG
-//     std::cout << "--> CONSUMER : Initial samples filled" << std::endl;
-    
-//     hr = renderClient->ReleaseBuffer(
-//         context.bufferFrames,
-//         0
-//     );
-    
-//     if (FAILED(hr))
-//     {
-//         std::cerr << "Initial ReleaseBuffer failed\n";
-//         state->stopRequested = true;
-//         return;
-//     }
-    
-//     // --------------- Start Playback ----------------// 
-    
-//     hr = audioClient->Start();
-    
-//     if (FAILED(hr))
-//     {
-//         std::cerr << "audio client start failed\n";
-//         state->stopRequested = true;
-//         return ;
-//     }
-
-//     // Play....
-//     while (!state->finished || !buffer->empty())
-//     {
-        
-//         // Pause this thread untill event fires
-//         // Wake this thread when there's free space in the buffer
-//         WaitForSingleObject(
-//             context.event, // Event to wait for
-//             INFINITE // wait forever
-//         );
-        
-//         ////// DEBUG
-//         std::cout << "--> CONSUMER : Playing......" << std::endl;
-
-//         // get current padding in the buffer
-//         // padding is the number of frames queued and waiting to be played
-//         UINT32 padding;
-//         hr = audioClient->GetCurrentPadding(&padding);
-
-//         if (FAILED(hr))
-//         {
-//             std::cerr << "Getting buffer's padding failed\n";
-//             state->stopRequested = true;
-//             return ;
-//         }
-        
-//         // Get available size in output's buffer
-//         UINT32 available = context.bufferFrames - padding;
-//         if (available == 0){
-//             continue;
-//         }
-
-//         BYTE* data = nullptr;
-//         hr = renderClient->GetBuffer(available, &data);
-        
-//         if (FAILED(hr))
-//         {
-//             std::cerr << "Accessing to output's buffer failed\n";
-//             state->stopRequested = true;
-//             return ;
-//         }
-
-//         // samples needed by the output's buffer 
-//         size_t samplesNeeded = 
-//             available * audioData.channels;
-        
-//         // get the number of available samples in the ring buffer
-//         size_t availableSamples = 
-//             buffer->getAvailableSamples();
-
-//         size_t samplesToCopy = 
-//             std::min(availableSamples, samplesNeeded);
-
-//         // pop from the engine buffer to the window's buffer
-//         if (samplesToCopy > 0)
-//         {
-//             buffer->pop(
-//                 reinterpret_cast<float*>(data),
-//                 samplesToCopy
-//             );
-//         }
-
-//         // Fill the rest with silence
-//         if (samplesToCopy < samplesNeeded)
-//         {
-//             std::memset(
-//                 reinterpret_cast<float*>(data) + samplesToCopy,
-//                 0,
-//                 (samplesNeeded - samplesToCopy) * sizeof(float)
-//             );
-//         }
-
-//         // Commit the complete WASAPI buffer
-//         renderClient->ReleaseBuffer(available, 0);
-
-//     }
-    
-// }
-
 void consume(RingBuffer* buffer, PlaybackState* state, AudioData audioData){
     HRESULT hr;
    
@@ -452,6 +283,10 @@ void consume(RingBuffer* buffer, PlaybackState* state, AudioData audioData){
                 break;
             }
 
+            if (state->stopRequested){ // exit stream requested
+                break;
+            }
+
             if (state->paused){ // audio still paused
                 continue;
             }
@@ -477,6 +312,10 @@ void consume(RingBuffer* buffer, PlaybackState* state, AudioData audioData){
         
         if (result == WAIT_OBJECT_0 + 1)
         {
+            // user closed the program (stop requesting and exit streaming loop)
+            if (state->stopRequested)
+                break;
+
             // A playback control request arrived.
             if (state->paused && !audioPaused){
                 hr = audioClient->Stop();

@@ -100,5 +100,7 @@ void Engine::pause(){}
 void Engine::resume(){}
 
 void Engine::stop(){
-    // TODO: Implement termination request
+    // Stopping producer from producing more samples 
+    playbackState.stopRequested = true;
+    SetEvent(playbackState.controlEvent); // Signale the control event to wake up the consumer thread
 }
